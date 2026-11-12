@@ -3,4 +3,4 @@ pandas
 sweetviz
 seaborn
 matplotlib
-sklearn
+scikit-learn
