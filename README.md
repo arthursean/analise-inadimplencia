@@ -14,7 +14,7 @@ A etapa de higienização e engenharia de dados focou na preservação da variâ
 
         Separação de Tipos de Nulos: Implementação de lógica condicional para distinguir estabelecimentos que não operam ativamente nos aplicativos daqueles afetados por falhas de raspagem (Data Extraction Errors).
 
-        Recuperação por Tendência Central: Casos críticos de inconsistência (ex: lojistas com contagem ativa de avaliações, mas com notas computadas como nulas ou falsos 0.0) foram corrigidos através da imputação de medidas de tendência central, garantindo a solidez dos vetores numéricos.
+        Casos críticos de inconsistência (ex: restaurantes com contagem ativa de avaliações, mas com notas computadas como nulas ou falsos 0.0) foram relevados
 
         Tipagem Neutra para Ausentes: Preenchimento de vazios estruturais (ausência de cadastro na plataforma) com métricas absolutas (0 para contagens) e strings neutras de categorização, estruturando as features para futura vetorização (One-Hot Encoding).
 
