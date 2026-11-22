@@ -4,3 +4,6 @@ sweetviz
 seaborn
 matplotlib
 scikit-learn
+lightgbm
+xgboost
+catboost
