@@ -1,0 +1,103 @@
+========================================================================
+SECAO II.B.3 — VERIFICACAO DE DUPLICATAS E CONSISTENCIA
+========================================================================
+Base Aplicacao: 3000 linhas | id_cliente duplicados: 0 | linhas 100% duplicadas: 0
+Base Comportamental: 1977 pedidos | id_pedido duplicados: 0 | clientes unicos: 664 | orfaos: 0
+
+--- Verificacao Google Maps (checar coerencia com Secao II.A.2) ---
+Valores de google_maps_avaliacao:
+google_maps_avaliacao
+NaN           2966
+(4.5, 5.0]      20
+(3.0, 4.0]       8
+(0.0, 1.0]       4
+(1.0, 2.0]       1
+(2.0, 3.0]       1
+flag_possui_gmaps == google_maps_tem_website.fillna(0)? True
+
+========================================================================
+SECAO II.A.1 — ESTATISTICAS DESCRITIVAS E VALORES UNICOS
+========================================================================
+
+[Base de Aplicacao — 3.000 clientes, 19 colunas]
+id_cliente                         | unicos=3000 | nulos=   0 (  0.0%) | identificador unico (0 duplicados)
+uf                                 | unicos=   1 | nulos=   0 (  0.0%) | moda: CE (3000 / 100.0%)
+municipio                          | unicos=  36 | nulos=   0 (  0.0%) | moda: FORTALEZA (1934 / 64.5%)
+segmento_cliente                   | unicos=  21 | nulos=   0 (  0.0%) | moda: Segmento 16 (613 / 20.4%)
+natureza_juridica                  | unicos=   5 | nulos=   0 (  0.0%) | moda: 213-5 - Empresário (Individual) (2249 / 75.0%)
+fonte_cliente                      | unicos=   5 | nulos=   0 (  0.0%) | moda: Fonte 1 (2055 / 68.5%)
+cnae_codigo                        | unicos= 153 | nulos=   0 (  0.0%) | moda: 53.23-6-24 (691 / 23.0%)
+capital_social                     | unicos=  19 | nulos=   0 (  0.0%) | moda=(3000, 5000], med~R$9,000, IQR=[R$4,000; R$17,500]
+idade_cnpj                         | unicos=  20 | nulos=   0 (  0.0%) | moda=(5000, 8000], med~1225d, IQR=[400; 3500]d
+serasa_contagem_negativacoes       | unicos=  36 | nulos=   0 (  0.0%) | min=0, med=0.0, media=1.00, dp=4.46, max=141
+serasa_contagem_protestos          | unicos=  18 | nulos=   0 (  0.0%) | min=0, med=0.0, media=0.26, dp=1.94, max=79
+serasa_credores                    | unicos= 165 | nulos=2466 ( 82.2%) | moda: Bancos e Financeiro (76 / 2.5%)
+serasa_socio_tem_negativacao       | unicos=   2 | nulos=   0 (  0.0%) | min=0, med=0.0, media=0.48, dp=0.50, max=1
+ifood_contagem_avaliacoes          | unicos=  11 | nulos=2814 ( 93.8%) | moda: (0, 5] (55 / 1.8%)
+ifood_faixa_preco                  | unicos=   5 | nulos=2637 ( 87.9%) | moda: $ (284 / 9.5%)
+google_maps_avaliacao              | unicos=   5 | nulos=2966 ( 98.9%) | moda: (4.5, 5.0] (20 / 0.7%)
+google_maps_contagem_avaliacoes    | unicos=  14 | nulos=2792 ( 93.1%) | moda: (0, 5] (31 / 1.0%)
+google_maps_tem_website            | unicos=   1 | nulos=2792 ( 93.1%) | moda: 1.0 (208 / 6.9%)
+inadimplente                       | unicos=   2 | nulos=   0 (  0.0%) | min=0, med=0.0, media=0.31, dp=0.46, max=1
+
+[Base Comportamental — pedidos]
+id_pedido            | unicos=1977 | nulos= 0 | valores unicos=1977
+id_cliente           | unicos= 664 | nulos= 0 | valores unicos=664
+valor                | unicos=   4 | nulos= 1 | moda=(0, 500], med~R$250, media~R$421
+atraso               | unicos=   9 | nulos= 1 | moda=(0, 2], med~1.0d, media~3.6d
+data_entrega         | unicos= 539 | nulos= 0 | intervalo: 2022-04-25 a 2026-04-01
+
+========================================================================
+SECAO II.A.4 — CORRELACOES DE SPEARMAN COM INADIMPLENTE
+========================================================================
+
+[Base de Aplicacao]
+Inadimplente      1.000
+Sócio Negat.      0.208
+Qtd. Credores     0.184
+Negativações      0.149
+Protestos         0.041
+Aval. iFood      -0.016
+Possui GMaps     -0.032
+Aval. GMaps      -0.034
+Possui iFood     -0.037
+Capital Social   -0.100
+Idade CNPJ       -0.230
+
+[Base Comportamental]
+Inadimplente     1.000
+Último Atraso    0.318
+Atraso Médio     0.281
+Atraso Máx.      0.258
+% Atrasados      0.194
+Valor Médio     -0.126
+Valor Total     -0.157
+Janela (dias)   -0.186
+Qtd. Pedidos    -0.197
+
+========================================================================
+SECAO II.A.5 — TABELAS MULTIVARIADAS (%)
+========================================================================
+
+(a) Idade CNPJ x Socio Negativado (%):
+               Sócio Limpo (0)  Sócio Negat. (1)
+idade_cnpj                                      
+<=1 ano                   39.8              48.1
+1-3 anos                  20.4              53.4
+3-6,5 anos                18.7              43.0
+6,5-13,7 anos             16.9              35.3
+>13,7 anos                 3.8              15.4
+
+(b) Natureza Juridica x Fonte (%):
+fonte_cliente           Fonte 1  Fonte 5  Fonte 2
+nat_short                                        
+Empresário\nIndividual     28.4     50.3     58.6
+Sociedade\nLimitada        22.8     18.9     25.0
+
+(c) Ultimo Atraso x Socio Negativado (%):
+             Sócio Limpo (0)  Sócio Negat. (1)
+atraso_grp                                    
+Em dia (0d)              3.8               8.5
+Leve (0-2d)             12.5              26.4
+Mod. (2-6d)             34.0              31.8
+Grave (>6d)             41.7              52.6
