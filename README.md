@@ -11,8 +11,7 @@ analise-inadimplencia/
 │   ├── eda.ipynb
 │   ├── feat_eng.ipynb
 │   ├── modelos.ipynb
-│   ├── analises_relatorio.ipynb
-│   └── separacao_dados.ipynb
+│   └── analises_relatorio.ipynb
 ├── relatorio/
 │   └── figuras_relatorio/
 ├── README.md
