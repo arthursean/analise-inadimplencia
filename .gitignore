@@ -1,7 +1,4 @@
-credito_comportamental_pedidos_final.csv
-credito_aplicacao_clientes_final.csv
+dados/
 .env
-comparacao.html
-dados_limpos_comportamental.csv
-dados_limpos_aplicacao.csv
-dados_limpos_final.csv
+relatorio/comparacao.html
+catboost_info/
